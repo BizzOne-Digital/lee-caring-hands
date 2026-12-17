@@ -133,7 +133,7 @@ export const pageRegistry: Record<PageSlug, { title: string; seoTitle: string; s
         "introText",
         "Introduction",
         "textarea",
-        "Every senior is different. The options below describe the general kinds of everyday support we can discuss with you. Availability is confirmed individually during your consultation."
+        "Every senior is different. Explore the in-home support we offer below, then request an appointment so we can talk about what fits your loved one best."
       ),
     ],
   },
@@ -205,55 +205,87 @@ export interface DefaultService {
   features: string[];
 }
 
+/** Services confirmed by the business owner (December 2026). */
 export const defaultServices: DefaultService[] = [
   {
     title: "Personal Care Assistance",
     slug: "personal-care-assistance",
     icon: "bed",
-    shortDescription: "Gentle help with everyday personal routines, delivered with comfort and dignity.",
+    shortDescription: "Respectful help with bathing, dressing, grooming and everyday personal routines.",
     description:
-      "General support with everyday personal routines, comfort, and dignity, subject to confirmed service availability. We take time to understand preferences so routines feel familiar and respectful.",
+      "Gentle, respectful support with daily personal care so seniors can feel clean, comfortable and confident at home. We follow each person's routines and preferences and always protect their privacy and dignity.",
     image: "/images/services/personal-care.webp",
-    features: ["Support with daily personal routines", "Respect for privacy and preferences", "Patient, unhurried assistance"],
+    features: ["Bathing and showering assistance", "Dressing and grooming", "Oral hygiene", "Toileting assistance", "Assistance with daily activities"],
+  },
+  {
+    title: "Companionship Services",
+    slug: "companionship-social-support",
+    icon: "users",
+    shortDescription: "Friendly conversation, activities, outings and emotional support.",
+    description:
+      "Meaningful companionship that helps seniors stay connected, engaged and in good spirits. From a friendly chat to an afternoon outing, we spend time doing the things your loved one enjoys.",
+    image: "/images/services/companionship.webp",
+    features: ["Friendly conversation", "Playing games and activities", "Reading and social interaction", "Accompanying clients on outings", "Emotional support"],
+  },
+  {
+    title: "Meal Preparation",
+    slug: "meal-planning-preparation",
+    icon: "utensils",
+    shortDescription: "Healthy home-cooked meals, feeding assistance and kitchen cleanup.",
+    description:
+      "Support with preparing healthy meals at home, based on the senior's tastes and routines, along with help at mealtimes and keeping the kitchen clean.",
+    image: "/images/services/meal-preparation.webp",
+    features: ["Preparing healthy meals", "Feeding assistance", "Light kitchen cleanup", "Grocery shopping"],
+  },
+  {
+    title: "Light Housekeeping",
+    slug: "light-housekeeping",
+    icon: "sparkles",
+    shortDescription: "Laundry, tidying, dishes and everyday chores to keep the home comfortable.",
+    description:
+      "Help with everyday household tasks so the home stays clean, safe and comfortable, and seniors can spend their energy on the things they enjoy.",
+    image: "/images/services/light-housekeeping.webp",
+    features: ["Laundry and folding clothes", "Making beds", "Dusting and vacuuming", "Washing dishes", "Keeping the home tidy"],
   },
   {
     title: "Medication Reminders",
     slug: "medication-reminders",
     icon: "pill",
-    shortDescription: "Friendly reminders that help seniors keep to their established routines.",
+    shortDescription: "Friendly reminders to take prescribed medications on schedule.",
     description:
-      "General reminders for established medication routines where appropriate and authorized. This is a reminder service only and does not include prescribing, administering medication, or clinical treatment.",
+      "Reminders that help seniors keep to their prescribed medication schedule. This is a reminder service only: we do not administer medication unless separately authorized.",
     image: "/images/services/medication-reminders.webp",
-    features: ["Reminders for existing routines", "Consistent daily check-ins", "Coordination with family preferences"],
+    features: ["Reminding clients to take prescribed medications", "Medication schedule reminders", "No medication administration unless separately authorized"],
   },
   {
-    title: "Meal Planning & Preparation",
-    slug: "meal-planning-preparation",
-    icon: "utensils",
-    shortDescription: "Help with everyday meal routines and preparing food at home.",
+    title: "Transportation and Errands",
+    slug: "transportation-errands",
+    icon: "car",
+    shortDescription: "Rides to doctor appointments, grocery shopping and pharmacy pickups.",
     description:
-      "Support with everyday meal routines and food preparation, subject to individual needs and preferences discussed with the senior and their family.",
-    image: "/images/services/meal-preparation.webp",
-    features: ["Help planning everyday meals", "Food preparation at home", "Respect for personal tastes"],
+      "Reliable help getting to appointments and taking care of everyday errands, so seniors stay on top of their health and household needs.",
+    image: "/images/services/transportation.webp",
+    features: ["Doctor appointment transportation", "Grocery shopping", "Pharmacy pickups", "Assistance with errands"],
   },
   {
-    title: "Companionship & Social Support",
-    slug: "companionship-social-support",
-    icon: "users",
-    shortDescription: "Meaningful conversation, connection, and friendly company.",
+    title: "Respite Care",
+    slug: "respite-care",
+    icon: "moon",
+    shortDescription: "Temporary in-home support that gives family caregivers a break.",
     description:
-      "Meaningful conversation, social interaction, and companionship that help seniors feel connected, heard, and valued.",
-    image: "/images/services/companionship.webp",
-    features: ["Friendly conversation", "Shared activities and hobbies", "Encouraging social connection"],
+      "Caring for a loved one is rewarding but demanding. Our respite care gives family caregivers time to rest and recharge, knowing their loved one is in caring hands, day or night.",
+    image: "/images/services/respite-care.webp",
+    features: ["Giving family caregivers a break", "Temporary in-home assistance", "Daytime and overnight companionship"],
   },
   {
-    title: "Daily Living Support",
-    slug: "daily-living-support",
-    icon: "home",
-    shortDescription: "General assistance with everyday activities around the home.",
-    description: "General assistance with everyday activities and routines that help seniors remain comfortable at home.",
-    image: "/images/services/daily-living.webp",
-    features: ["Help with everyday tasks", "Support with household routines", "Encouraging independence"],
+    title: "Safety and Mobility Assistance",
+    slug: "safety-mobility-assistance",
+    icon: "footprints",
+    shortDescription: "Walking and transfer assistance, fall-prevention awareness and supervision.",
+    description:
+      "Steady, attentive support with moving safely around the home, helping reduce the risk of falls and giving families peace of mind.",
+    image: "/images/services/safety-mobility.webp",
+    features: ["Walking assistance", "Assistance with transferring", "Fall-prevention awareness", "General supervision"],
   },
 ];
 
@@ -266,7 +298,7 @@ export const defaultFaqs = [
   {
     question: "What types of elderly care support are available?",
     answer:
-      "We discuss everyday support such as personal care assistance, medication reminders, meal preparation, companionship, and daily living support. Availability is confirmed individually during your consultation.",
+      "We offer personal care assistance, companionship, meal preparation, light housekeeping, medication reminders, transportation and errands, respite care, and safety and mobility assistance. We will talk through which support fits your loved one during your consultation.",
   },
   {
     question: "Can I discuss care options for a family member?",

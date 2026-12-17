@@ -1,4 +1,4 @@
-import { BedDouble, Pill, UtensilsCrossed, Users, House, Heart, ShieldCheck, HeartHandshake, type LucideIcon } from "lucide-react";
+import { BedDouble, Pill, UtensilsCrossed, Users, House, Heart, ShieldCheck, HeartHandshake, Sparkles, Car, MoonStar, Footprints, type LucideIcon } from "lucide-react";
 
 const map: Record<string, LucideIcon> = {
   bed: BedDouble,
@@ -9,6 +9,10 @@ const map: Record<string, LucideIcon> = {
   heart: Heart,
   shield: ShieldCheck,
   "hand-heart": HeartHandshake,
+  sparkles: Sparkles,
+  car: Car,
+  moon: MoonStar,
+  footprints: Footprints,
 };
 
 export function ServiceIcon({ name, className }: { name: string; className?: string }) {

@@ -78,7 +78,7 @@ export default async function AboutPage() {
 
       <section aria-labelledby="values-heading" className="py-20 md:py-28">
         <div className="container-site">
-          <SectionHeading label="Core Values" title="What Guides" highlight="Everything We Do" center />
+          <SectionHeading id="values-heading" label="Core Values" title="What Guides" highlight="Everything We Do" center />
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ icon: Icon, title, text }) => (
               <StaggerItem key={title} as="article" className="group rounded-3xl border border-line bg-white p-7 text-center shadow-card transition hover:-translate-y-1.5 hover:shadow-soft">

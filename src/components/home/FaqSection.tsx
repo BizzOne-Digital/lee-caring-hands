@@ -15,7 +15,7 @@ export function FaqSection({ faqs, title }: { faqs: PublicFaq[]; title: string }
     <section aria-labelledby="faq-heading" className="py-20 md:py-28">
       <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <SectionHeading label="FAQ" title={title} text="Answers to common questions about getting started. Can't find what you need? We're happy to talk." />
+          <SectionHeading id="faq-heading" label="FAQ" title={title} text="Answers to common questions about getting started. Can't find what you need? We're happy to talk." />
           <Reveal delay={0.1}>
             <ButtonLink href="/contact" variant="outline" arrow className="mt-8">
               Ask a Question

@@ -2,8 +2,8 @@
  * Idempotent seed: page content, FAQs, draft services and site settings.
  * Existing records are never overwritten (insert-if-missing), so it is safe to re-run.
  *
- *   npm run seed                      # services are created as DRAFTS (not shown publicly)
- *   npm run seed -- --publish-services  # preview only: publish the proposed services
+ *   npm run seed   # the owner-confirmed services (config/content.ts) are created PUBLISHED
+ *   npm run seed -- --draft-services   # create them as drafts instead
  *
  * Does NOT create an admin user. Use `npm run create-admin`.
  */
@@ -16,7 +16,7 @@ import { SiteSettings } from "../src/models/SiteSettings";
 import { defaultContent, defaultFaqs, defaultServices, pageRegistry, pageSlugs } from "../src/config/content";
 import { siteConfig } from "../src/config/site";
 
-const publish = process.argv.includes("--publish-services");
+const publish = !process.argv.includes("--draft-services");
 
 async function main() {
   await connectDB();
@@ -66,7 +66,6 @@ async function main() {
     { upsert: true }
   );
   console.log(`settings: ${r.upsertedCount ? "created" : "kept existing"}`);
-  if (!publish) console.log("\nServices were created as drafts. Publish each one in Admin > Services after the owner confirms it.");
 }
 
 main()

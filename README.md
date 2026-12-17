@@ -26,7 +26,8 @@ Without `MONGODB_URI` the public site still renders using the built-in default c
 | `npm run lint` / `typecheck` | ESLint, TypeScript |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright) against a running server and a **test** database |
-| `npm run seed` | Idempotent seed. Add `-- --publish-services` only for previews |
+| `npm run seed` | Idempotent seed (insert-only). Confirmed services are created published |
+| `npm run sync-services` | Applies the confirmed service list in `src/config/content.ts` to an existing database (updates, publishes, unpublishes others) |
 | `npm run create-admin` | Creates an admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. `--reset` changes the password and signs out all sessions |
 | `npm run images:placeholders` | Regenerates the branded placeholder artwork in `public/images` |
 
@@ -91,7 +92,7 @@ The E2E global setup only clears rate-limit counters when `MONGODB_URI` points a
 ## 6. Content rules (please keep)
 
 - Do not add addresses, licenses, certifications, years of experience, reviews, statistics, hours or service areas until the owner provides and confirms them.
-- Services are seeded as **drafts**. Publish each one only after the owner confirms it is offered. Medication Reminders must remain "reminders only" (no prescribing or administering).
+- The 8 services in `src/config/content.ts` were confirmed by the owner in December 2026. Add or change services through Admin > Services. Medication Reminders must remain "reminders only" (no medication administration unless separately authorized).
 - Do not claim HIPAA compliance or any regulatory certification without a formal review.
 - Stock photos must not be presented as actual staff or clients.
 

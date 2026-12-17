@@ -12,7 +12,7 @@ export function HowItWorks({ title }: { title: string }) {
   return (
     <section aria-labelledby="steps-heading" className="bg-warm py-20 md:py-28">
       <div className="container-site">
-        <SectionHeading label="How It Works" title={title} center />
+        <SectionHeading id="steps-heading" label="How It Works" title={title} center />
         <Stagger as="ul" className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
           <li aria-hidden className="absolute left-[16%] right-[16%] top-12 hidden border-t-2 border-dashed border-brand/30 md:block" />
           {steps.map(({ n, icon: Icon, title: t, text }) => (

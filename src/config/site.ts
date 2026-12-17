@@ -51,5 +51,5 @@ export const uploadFolders = ["products", "gallery", "pages", "misc"] as const;
 export const visibleUploadFolders = ["pages", "gallery", "misc"] as const;
 export type UploadFolder = (typeof uploadFolders)[number];
 
-export const serviceIcons = ["bed", "pill", "utensils", "users", "home", "heart", "shield", "hand-heart"] as const;
+export const serviceIcons = ["bed", "pill", "utensils", "users", "home", "heart", "shield", "hand-heart", "sparkles", "car", "moon", "footprints"] as const;
 export type ServiceIcon = (typeof serviceIcons)[number];

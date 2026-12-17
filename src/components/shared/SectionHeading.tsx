@@ -19,6 +19,7 @@ export function SectionHeading({
   center,
   className,
   as: As = "h2",
+  id,
 }: {
   label?: string;
   title: string;
@@ -27,11 +28,13 @@ export function SectionHeading({
   center?: boolean;
   className?: string;
   as?: "h1" | "h2";
+  /** Heading id, for sections that use aria-labelledby. */
+  id?: string;
 }) {
   return (
     <Reveal className={cn("max-w-2xl", center && "mx-auto text-center", className)}>
       {label ? <SectionLabel center={center}>{label}</SectionLabel> : null}
-      <As className="text-section mt-3 font-bold">
+      <As id={id} className="text-section mt-3 font-bold">
         {title}
         {highlight ? (
           <>

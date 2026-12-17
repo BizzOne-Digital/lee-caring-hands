@@ -3,10 +3,10 @@
  * These are stand-ins until licensed photography or client-approved photos are supplied.
  * Replace any file in public/images with a real photo of the same name, or upload through the admin.
  *
- * Run: npm run images:placeholders
+ * Run: npm run images:placeholders   (only creates missing files; add -- --force to regenerate all)
  */
 import sharp from "sharp";
-import { mkdirSync } from "fs";
+import { existsSync, mkdirSync } from "fs";
 import { dirname, join } from "path";
 
 const out = join(process.cwd(), "public", "images");
@@ -25,7 +25,10 @@ const targets: { file: string; w: number; h: number; seed: number; focus?: "righ
   { file: "services/medication-reminders.webp", w: 1200, h: 900, seed: 11 },
   { file: "services/meal-preparation.webp", w: 1200, h: 900, seed: 12 },
   { file: "services/companionship.webp", w: 1200, h: 900, seed: 13 },
-  { file: "services/daily-living.webp", w: 1200, h: 900, seed: 14 },
+  { file: "services/light-housekeeping.webp", w: 1200, h: 900, seed: 14 },
+  { file: "services/transportation.webp", w: 1200, h: 900, seed: 18 },
+  { file: "services/respite-care.webp", w: 1200, h: 900, seed: 19 },
+  { file: "services/safety-mobility.webp", w: 1200, h: 900, seed: 20 },
   { file: "appointment/appointment.webp", w: 1200, h: 1500, seed: 15 },
   { file: "contact/contact.webp", w: 1200, h: 900, seed: 16 },
   { file: "misc/placeholder.webp", w: 1200, h: 900, seed: 17 },
@@ -74,9 +77,13 @@ function svg(w: number, h: number, seed: number, focus: "right" | "center" = "ce
 </svg>`;
 }
 
+const force = process.argv.includes("--force");
+
 async function main() {
   for (const t of targets) {
     const path = join(out, t.file);
+    if (!force && existsSync(path)) continue; // never overwrite real photos
+
     mkdirSync(dirname(path), { recursive: true });
     await sharp(Buffer.from(svg(t.w, t.h, t.seed, t.focus))).webp({ quality: 72 }).toFile(path);
     console.log("generated", t.file);
