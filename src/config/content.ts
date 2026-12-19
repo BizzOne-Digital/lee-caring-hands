@@ -264,7 +264,7 @@ export const defaultServices: DefaultService[] = [
     shortDescription: "Rides to doctor appointments, grocery shopping and pharmacy pickups.",
     description:
       "Reliable help getting to appointments and taking care of everyday errands, so seniors stay on top of their health and household needs.",
-    image: "/images/services/transportation.webp",
+    image: "/images/services/transportation-assist.webp",
     features: ["Doctor appointment transportation", "Grocery shopping", "Pharmacy pickups", "Assistance with errands"],
   },
   {
@@ -274,7 +274,7 @@ export const defaultServices: DefaultService[] = [
     shortDescription: "Temporary in-home support that gives family caregivers a break.",
     description:
       "Caring for a loved one is rewarding but demanding. Our respite care gives family caregivers time to rest and recharge, knowing their loved one is in caring hands, day or night.",
-    image: "/images/services/respite-care.webp",
+    image: "/images/services/respite-care-logo.webp",
     features: ["Giving family caregivers a break", "Temporary in-home assistance", "Daytime and overnight companionship"],
   },
   {
