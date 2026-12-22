@@ -284,7 +284,7 @@ export const defaultServices: DefaultService[] = [
     shortDescription: "Walking and transfer assistance, fall-prevention awareness and supervision.",
     description:
       "Steady, attentive support with moving safely around the home, helping reduce the risk of falls and giving families peace of mind.",
-    image: "/images/services/safety-mobility.webp",
+    image: "/images/services/safety-mobility-assist.webp",
     features: ["Walking assistance", "Assistance with transferring", "Fall-prevention awareness", "General supervision"],
   },
 ];
